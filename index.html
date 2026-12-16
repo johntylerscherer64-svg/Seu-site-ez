@@ -54,13 +54,11 @@
 </section>
 
 <section class="panel section" id="accountPanel">
-<div class="step">ACESSO OBRIGATÓRIO · CONTA E IA.Hc</div><h2>Sua conta</h2><p class="hint">Entre ou crie uma conta para salvar projetos e usar os recursos conectados ao servidor.</p>
+<div class="step">CONTA E IA.Hc</div><h2>Sua conta</h2><p class="hint">Crie sua conta ou entre para salvar projetos e usar a IA.Hc.</p>
 <div class="choices" style="margin-bottom:10px"><button class="choice active" id="modeRegister" type="button">Criar conta</button><button class="choice" id="modeLogin" type="button">Entrar</button></div>
 <label class="field" for="accountEmail">E-mail</label><input id="accountEmail" type="email" autocomplete="email" placeholder="voce@email.com">
 <label class="field" for="accountPassword">Senha (mínimo 8 caracteres)</label><input id="accountPassword" type="password" autocomplete="new-password" placeholder="Sua senha">
-<div class="actions"><button class="btn primary" id="accountAction" type="button">Criar conta</button><button class="btn secondary" id="resendCode" type="button">Reenviar código</button></div>
-<label class="field" for="verifyCode">Código de confirmação (6 dígitos)</label><input id="verifyCode" inputmode="numeric" maxlength="6" placeholder="000000">
-<button class="btn secondary" id="verifyAction" type="button" style="margin-top:10px">Confirmar e-mail</button>
+<div class="actions"><button class="btn primary" id="accountAction" type="button">Criar conta</button></div>
 <p class="notice" id="accountStatus" aria-live="polite">Você ainda não entrou.</p>
 <div class="divider"></div>
 <div class="step">IA.Hc</div><h2>Assistente de criação</h2><p class="hint">Peça ideias, textos e orientações para seu projeto.</p>
@@ -149,20 +147,14 @@ $('modeLogin').addEventListener('click',()=>{
  mode='login';$('modeLogin').classList.add('active');$('modeRegister').classList.remove('active');$('accountAction').textContent='Entrar';$('accountPassword').autocomplete='current-password';
 });
 $('accountAction').addEventListener('click',async()=>{
- const email=$('accountEmail').value.trim(),password=$('accountPassword').value;setAccountStatus('Conectando ao servidor...');
+ const email=$('accountEmail').value.trim(),password=$('accountPassword').value;
+ setAccountStatus(mode==='register'?'Criando sua conta...':'Entrando...');
  try{
-  if(mode==='register'){const result=await api('/api/auth/register',{email,password});setAccountStatus(result.message);}
-  else{const result=await api('/api/auth/login',{email,password});token=result.token;sessionStorage.setItem('siteez_token',token);unlockCreator();setAccountStatus('Você entrou como '+result.user.email+'.');}
+  const result=await api(mode==='register'?'/api/auth/register':'/api/auth/login',{email,password});
+  token=result.token;sessionStorage.setItem('siteez_token',token);
+  unlockCreator();
+  setAccountStatus((mode==='register'?'Conta criada! ':'Login realizado! ')+'Você entrou como '+result.user.email+'.');
  }catch(error){setAccountStatus(error.message);}
-});
-$('verifyAction').addEventListener('click',async()=>{
- setAccountStatus('Verificando código...');
- try{const result=await api('/api/auth/verify',{email:$('accountEmail').value.trim(),code:$('verifyCode').value.trim()});token=result.token;sessionStorage.setItem('siteez_token',token);unlockCreator();setAccountStatus('E-mail confirmado! Você entrou como '+result.user.email+'.');}
- catch(error){setAccountStatus(error.message);}
-});
-$('resendCode').addEventListener('click',async()=>{
- try{const result=await api('/api/auth/resend-code',{email:$('accountEmail').value.trim()});setAccountStatus(result.message);}
- catch(error){setAccountStatus(error.message);}
 });
 $('askAI').addEventListener('click',async()=>{
  $('aiAnswer').textContent='IA.Hc está pensando...';
