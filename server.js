@@ -22,7 +22,7 @@ db.exec(`
 CREATE TABLE IF NOT EXISTS users (
  id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE,
  password_hash TEXT NOT NULL, verified INTEGER NOT NULL DEFAULT 0,
- verify_hash TEXT, verify_expires INTEGER, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+ verify_hash TEXT, verify_expires INTEGER, resend_after INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS projects (
  id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL,
@@ -31,6 +31,8 @@ CREATE TABLE IF NOT EXISTS projects (
  FOREIGN KEY(user_id) REFERENCES users(id)
 );
 `);
+// Migração compatível com bancos SQLite já existentes.
+try { db.exec('ALTER TABLE users ADD COLUMN resend_after INTEGER NOT NULL DEFAULT 0'); } catch (err) { if (!String(err.message).includes('duplicate column')) throw err; }
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: '200kb' }));
 // Não exponha a pasta raiz: ela contém server.js e o banco SQLite.
@@ -92,12 +94,18 @@ app.post('/api/auth/resend-code', authLimit, async (req, res) => {
  const email = clean(req.body.email, 254).toLowerCase();
  const user = db.prepare('SELECT * FROM users WHERE email = ? AND verified = 0').get(email);
  if (!user) return res.json({ message: 'Se a conta existir e precisar de confirmação, enviaremos um novo código.' });
+ const now = Date.now();
+ if (Number(user.resend_after || 0) > now) {
+  const wait = Math.ceil((Number(user.resend_after) - now) / 1000);
+  return res.status(429).json({ error: 'Aguarde ' + wait + ' segundos antes de pedir outro código.' });
+ }
  const code = String(crypto.randomInt(100000, 1000000));
  const hash = await bcrypt.hash(code, 10);
- db.prepare('UPDATE users SET verify_hash=?,verify_expires=? WHERE id=?').run(hash, Date.now() + 900000, user.id);
  try { await sendVerification(email, code); }
  catch (err) { return res.status(503).json({ error: err.message }); }
- res.json({ message: 'Seus dados foram atualizados. Confira seu e-mail.' });
+ db.prepare('UPDATE users SET verify_hash=?,verify_expires=?,resend_after=? WHERE id=?')
+  .run(hash, now + 900000, now + 30000, user.id);
+ res.json({ message: 'Novo código enviado. Confira seu e-mail.' });
 });
 
 app.post('/api/auth/verify', authLimit, async (req, res) => {
