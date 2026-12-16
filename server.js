@@ -21,7 +21,7 @@ db.pragma('foreign_keys = ON');
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
  id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE,
- password_hash TEXT NOT NULL, verified INTEGER NOT NULL DEFAULT 0,
+ password_hash TEXT NOT NULL, verified INTEGER NOT NULL DEFAULT 1,
  verify_hash TEXT, verify_expires INTEGER, resend_after INTEGER NOT NULL DEFAULT 0, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS projects (
@@ -67,7 +67,7 @@ async function sendVerification(email, code) {
   text: 'Seu código de confirmação é ' + code + '. Ele expira em 15 minutos.'
  });
 }
-app.get('/api/health', (_req, res) => res.json({ ok: true, app: 'SEU SITE.EZ 2.0' }));
+app.get('/api/health', (_req, res) => res.json({ ok: true, app: 'SEU SITE.EZ v3' }));
 app.get('/', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
 app.post('/api/auth/register', authLimit, async (req, res) => {
@@ -77,45 +77,16 @@ app.post('/api/auth/register', authLimit, async (req, res) => {
   return res.status(400).json({ error: 'Informe um e-mail válido e uma senha de 8 a 100 caracteres.' });
  if (db.prepare('SELECT id FROM users WHERE email = ?').get(email))
   return res.status(409).json({ error: 'Este e-mail já está cadastrado. Tente entrar.' });
- const code = String(crypto.randomInt(100000, 1000000));
- const verifyHash = await bcrypt.hash(code, 10);
  const passwordHash = await bcrypt.hash(password, 12);
- const result = db.prepare('INSERT INTO users (email,password_hash,verify_hash,verify_expires) VALUES (?,?,?,?)')
-  .run(email, passwordHash, verifyHash, Date.now() + 15 * 60 * 1000);
- try { await sendVerification(email, code); }
- catch (err) {
-  db.prepare('DELETE FROM users WHERE id = ?').run(result.lastInsertRowid);
-  return res.status(503).json({ error: err.message });
+ try {
+  const result = db.prepare('INSERT INTO users (email,password_hash,verified) VALUES (?,?,1)')
+   .run(email, passwordHash);
+  const user = { id: Number(result.lastInsertRowid), email };
+  return res.status(201).json({ message: 'Conta criada com sucesso!', token: tokenFor(user), user });
+ } catch (err) {
+  if (String(err.message).includes('UNIQUE')) return res.status(409).json({ error: 'Este e-mail já está cadastrado. Tente entrar.' });
+  return res.status(500).json({ error: 'Não foi possível criar a conta agora.' });
  }
- res.status(201).json({ message: 'Conta criada. Confira seu e-mail para pegar o código de confirmação.' });
-});
-
-app.post('/api/auth/resend-code', authLimit, async (req, res) => {
- const email = clean(req.body.email, 254).toLowerCase();
- const user = db.prepare('SELECT * FROM users WHERE email = ? AND verified = 0').get(email);
- if (!user) return res.json({ message: 'Se a conta existir e precisar de confirmação, enviaremos um novo código.' });
- const now = Date.now();
- if (Number(user.resend_after || 0) > now) {
-  const wait = Math.ceil((Number(user.resend_after) - now) / 1000);
-  return res.status(429).json({ error: 'Aguarde ' + wait + ' segundos antes de pedir outro código.' });
- }
- const code = String(crypto.randomInt(100000, 1000000));
- const hash = await bcrypt.hash(code, 10);
- try { await sendVerification(email, code); }
- catch (err) { return res.status(503).json({ error: err.message }); }
- db.prepare('UPDATE users SET verify_hash=?,verify_expires=?,resend_after=? WHERE id=?')
-  .run(hash, now + 900000, now + 30000, user.id);
- res.json({ message: 'Novo código enviado. Confira seu e-mail.' });
-});
-
-app.post('/api/auth/verify', authLimit, async (req, res) => {
- const email = clean(req.body.email, 254).toLowerCase();
- const code = clean(req.body.code, 6);
- const user = db.prepare('SELECT * FROM users WHERE email = ? AND verified = 0').get(email);
- if (!user || !user.verify_hash || Date.now() > user.verify_expires || !/^\d{6}$/.test(code) || !(await bcrypt.compare(code, user.verify_hash)))
-  return res.status(400).json({ error: 'Código inválido ou expirado. Peça outro código.' });
- db.prepare('UPDATE users SET verified=1,verify_hash=NULL,verify_expires=NULL WHERE id=?').run(user.id);
- res.json({ message: 'E-mail confirmado!', token: tokenFor(user), user: { id: user.id, email: user.email } });
 });
 
 app.post('/api/auth/login', authLimit, async (req, res) => {
@@ -123,7 +94,6 @@ app.post('/api/auth/login', authLimit, async (req, res) => {
  const user = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
  if (!user || !(await bcrypt.compare(String(req.body.password || ''), user.password_hash)))
   return res.status(401).json({ error: 'E-mail ou senha incorretos.' });
- if (!user.verified) return res.status(403).json({ error: 'Confirme seu e-mail antes de entrar.' });
  res.json({ token: tokenFor(user), user: { id: user.id, email: user.email } });
 });
 
@@ -171,4 +141,4 @@ app.get('*', (req, res, next) => {
  if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'Rota não encontrada.' });
  res.sendFile(path.join(__dirname, 'index.html'));
 });
-app.listen(PORT, () => console.log('SEU SITE.EZ 2.0 rodando na porta ' + PORT));
+app.listen(PORT, () => console.log('SEU SITE.EZ v3 rodando na porta ' + PORT));
