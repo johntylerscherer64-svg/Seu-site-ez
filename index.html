@@ -5,10 +5,11 @@
 <meta name="theme-color" content="#0b0b0d"><title>SEU SITE.EZ 2.0 — Crie sem complicação</title>
 <style>
 :root{color-scheme:dark;--bg:#09090b;--panel:#141417;--line:#29292f;--red:#ff303b;--muted:#a1a1aa;--white:#f8f8fa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#401015 0,transparent 42%),var(--bg);color:var(--white);font:15px Inter,system-ui,Arial,sans-serif;min-height:100vh}button,input,textarea{font:inherit}.wrap{max-width:1050px;margin:auto;padding:24px}.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0 30px}.logo{font-weight:950;letter-spacing:-1px;font-size:20px}.logo span{color:var(--red)}.tag{border:1px solid #482126;color:#ff9ba0;padding:7px 11px;border-radius:30px;font-size:12px}.hero{text-align:center;padding:44px 0 34px}.eyebrow{color:#ff777e;font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(38px,8vw,70px);line-height:.98;letter-spacing:-3px;margin:14px 0}.hero h1 span{color:var(--red)}.hero p{color:var(--muted);max-width:560px;margin:16px auto;line-height:1.7}.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}.panel{background:linear-gradient(145deg,#18181c,#111114);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 70px #0005}.step{font-size:12px;color:#ff777e;font-weight:800}.panel h2{font-size:23px;margin:8px 0}.hint{color:var(--muted);font-size:13px;line-height:1.5}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.choice{border:1px solid var(--line);background:#101014;color:var(--white);border-radius:12px;padding:14px;text-align:left;cursor:pointer;min-height:62px}.choice:hover,.choice.active{border-color:var(--red);background:#291316}.field{display:block;margin:15px 0 7px;color:#ddd;font-size:13px;font-weight:700}input,textarea{width:100%;background:#0c0c0f;border:1px solid var(--line);border-radius:10px;padding:13px;color:white;outline:none}input:focus,textarea:focus{border-color:var(--red)}textarea{min-height:82px;resize:vertical}.btn{border:0;border-radius:11px;padding:13px 18px;font-weight:850;cursor:pointer}.primary{background:var(--red);color:white}.primary:hover{filter:brightness(1.12)}.secondary{background:#25252b;color:white;border:1px solid #393940}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.preview{position:sticky;top:15px}.previewtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.live{font-size:11px;color:#77e5a1}.mock{background:#f7f7f8;color:#18181b;border-radius:13px;overflow:hidden;min-height:330px}.mockbar{background:#e9e9ed;padding:12px 15px;font-size:11px;color:#555;display:flex;gap:5px}.dot{width:7px;height:7px;background:#aaa;border-radius:50%}.mockbody{padding:35px 22px;text-align:center}.mockbody h3{font-size:28px;margin:16px 0 8px;letter-spacing:-1px}.mockbody p{color:#666;line-height:1.5}.mockcta{display:inline-block;background:#ef3340;color:white;border-radius:8px;padding:10px 17px;font-size:12px;font-weight:800;margin-top:10px}.foot{text-align:center;color:#777;font-size:12px;padding:28px 0}.hidden{display:none!important}.notice{color:#a1a1aa;font-size:12px;margin-top:12px}@media(max-width:760px){.wrap{padding:16px}.layout{grid-template-columns:1fr}.preview{position:static}.hero{padding:30px 0}.panel{padding:19px}.choices{gap:8px}.choice{padding:11px;font-size:13px}}
-</style></head>
+
+.appbuilder{margin-top:18px}.appgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.appfield{display:flex;flex-direction:column;gap:7px}.appfield label{font-size:13px;color:#ddd;font-weight:700}.appfield select,.appfield input,.appfield textarea{background:#0c0c0f;border:1px solid var(--line);border-radius:10px;padding:12px;color:#fff;width:100%}.appchoices{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}.appchoices label{border:1px solid var(--line);background:#101014;border-radius:10px;padding:10px 12px;font-size:13px;display:flex;gap:7px;align-items:center}.appchoices input{accent-color:var(--red)}.app-preview{border:1px solid #38383f;border-radius:14px;padding:16px;background:#0b0b0e;margin-top:14px}.app-preview strong{color:#ff626b}@media(max-width:600px){.appgrid{grid-template-columns:1fr}}</style></head>
 <body><main class="wrap">
 <header class="nav"><div class="logo">SEU SITE<span>.EZ</span> <small style="font-size:10px;color:#999">2.0</small></div><div class="tag">CRIAÇÃO SIMPLIFICADA</div></header>
-<section class="hero"><div class="eyebrow">Sua ideia merece sair do papel</div><h1>CRIE SEU SITE.<br><span>SEM COMPLICAÇÃO.</span></h1><p>Responda algumas perguntinhas e monte a primeira versão do seu site. Sem precisar saber programar.</p></section>
+<section class="hero"><div class="eyebrow">Sua ideia merece sair do papel</div><h1>CRIE SEU APP.<br><span>SEM COMPLICAÇÃO.</span></h1><p>Escolha o que seu aplicativo precisa, personalize o visual e gere um protótipo para testar. Sem precisar programar.</p></section>
 <section class="layout">
 <div class="panel"><div class="step" id="stepLabel">PASSO 1 DE 3</div><h2 id="question">O que você quer criar?</h2><p class="hint" id="subquestion">Escolha o tipo de projeto para começar.</p>
 <div id="step1"><div class="choices" id="types"><button class="choice active" data-value="Loja online">🛍️ Loja online</button><button class="choice" data-value="Portfólio">🎨 Portfólio</button><button class="choice" data-value="Site para negócio">🏢 Site para negócio</button><button class="choice" data-value="Blog">✍️ Blog</button><button class="choice" data-value="Página pessoal">👤 Página pessoal</button><button class="choice" data-value="Outro projeto">✨ Outro projeto</button></div></div>
@@ -16,6 +17,37 @@
 <div id="step3" class="hidden"><label class="field" for="headline">Título principal</label><input id="headline" maxlength="70" placeholder="Sua próxima ideia começa aqui"><label class="field" for="contact">Contato (opcional)</label><input id="contact" maxlength="100" placeholder="E-mail ou WhatsApp"><p class="notice">Você poderá editar essas informações depois.</p></div>
 <div class="actions"><button class="btn secondary hidden" id="back">← Voltar</button><button class="btn primary" id="next">Continuar →</button></div><p class="notice" id="status" aria-live="polite"></p></div>
 <aside class="panel preview"><div class="previewtop"><strong>Prévia do seu projeto</strong><span class="live">● AO VIVO</span></div><div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:7px">seu-projeto.ez</span></div><div class="mockbody"><div style="font-size:34px">✦</div><div id="pvName" style="font-size:11px;font-weight:800;letter-spacing:1px;color:#ef3340">SEU PROJETO</div><h3 id="pvTitle">Sua ideia começa aqui.</h3><p id="pvDesc">Um espaço criado para apresentar o que você faz ao mundo.</p><span class="mockcta">SAIBA MAIS</span></div></div><p class="notice">A prévia muda conforme você preenche o projeto.</p></aside>
+</section>
+
+<section class="panel appbuilder" id="appBuilder">
+ <div class="step">CRIADOR DE APLICATIVOS · PROTÓTIPO</div>
+ <h2>Monte seu aplicativo</h2>
+ <p class="hint">Escolha as opções. A prévia e o arquivo gerado serão personalizados com suas escolhas.</p>
+ <div class="appgrid">
+  <div class="appfield"><label for="appName">Nome do aplicativo</label><input id="appName" maxlength="50" placeholder="Ex.: Meu App"></div>
+  <div class="appfield"><label for="appPlatform">Plataforma</label><select id="appPlatform"><option>Android</option><option>iOS</option><option>PC</option><option>Notebook</option><option>Web</option><option>Outro</option></select></div>
+  <div class="appfield"><label for="appDevice">Dispositivo / modelo (opcional)</label><input id="appDevice" placeholder="Ex.: POCO C75, iPhone, Windows..."></div>
+  <div class="appfield"><label for="appVersion">Versão / sistema</label><input id="appVersion" placeholder="Ex.: Android 16, Windows 11..."></div>
+  <div class="appfield"><label for="appColor">Cor principal</label><select id="appColor"><option value="#e93642">Vermelho</option><option value="#3478f6">Azul</option><option value="#19a974">Verde</option><option value="#9b59d0">Roxo</option><option value="#f39c32">Laranja</option><option value="#111111">Preto</option><option value="#f2f2f2">Branco</option></select></div>
+  <div class="appfield"><label for="appModel">Modelo visual</label><select id="appModel"><option>Moderno</option><option>Minimalista</option><option>Gamer</option><option>Profissional</option><option>Especialista</option></select></div>
+  <div class="appfield"><label for="appLevel">Complexidade visual</label><select id="appLevel"><option>Simples</option><option selected>Médio</option><option>Avançado</option><option>Especialista</option></select></div>
+  <div class="appfield"><label for="appEffects">Efeitos</label><select id="appEffects"><option>Nenhum</option><option>Simples</option><option selected>Médio</option><option>Avançado</option></select></div>
+ </div>
+ <label class="field">O que seu app vai ter?</label>
+ <div class="appchoices" id="appFeatures">
+  <label><input type="checkbox" value="Login e perfil"> Login e perfil</label>
+  <label><input type="checkbox" value="Loja e pagamentos"> Loja e pagamentos</label>
+  <label><input type="checkbox" value="Chat"> Chat</label>
+  <label><input type="checkbox" value="Notificações"> Notificações</label>
+  <label><input type="checkbox" value="Painel administrativo"> Painel administrativo</label>
+  <label><input type="checkbox" value="BOOST FPS / otimização"> BOOST FPS / otimização</label>
+  <label><input type="checkbox" value="Ferramentas de teste do meu próprio app"> Ferramentas de teste do meu próprio app</label>
+  <label><input type="checkbox" value="Modo educativo de cibersegurança"> Modo educativo de cibersegurança</label>
+ </div>
+ <div class="appfield"><label for="appPurpose">O que o aplicativo deve fazer?</label><textarea id="appPurpose" maxlength="500" placeholder="Descreva sua ideia..."></textarea></div>
+ <div class="app-preview" id="appPreview"><strong id="previewAppName">MEU APP</strong><p class="hint" id="previewAppInfo">Android · Moderno · Médio</p><p class="hint" id="previewAppPurpose">Sua ideia aparecerá aqui.</p></div>
+ <div class="actions"><button class="btn primary" id="exportApp" type="button">Gerar protótipo e baixar ↓</button><button class="btn secondary" id="resetApp" type="button">Limpar escolhas</button></div>
+ <p class="notice" id="appStatus" aria-live="polite">Entre na sua conta para gerar o protótipo. Esta versão exporta um protótipo web; APK nativo ainda não está disponível.</p>
 </section>
 <section class="panel" style="margin-top:18px">
  <div class="step">SUA CONTA</div><h2>Entre ou crie sua conta</h2>
@@ -85,6 +117,26 @@ $('next').onclick=()=>{if(step<3){step++;show();update();return;}const name=$('p
 })();
 </script>
 
-</body></html>';const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-site.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('status').textContent='Seu arquivo meu-site.html foi gerado! Abra-o no navegador para ver seu site.';};
+
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const ids=['appName','appPlatform','appDevice','appVersion','appColor','appModel','appLevel','appEffects','appPurpose'];
+ const safe=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const get=()=>({name:$('appName').value.trim()||'Meu App',platform:$('appPlatform').value,device:$('appDevice').value.trim(),version:$('appVersion').value.trim(),color:$('appColor').value,model:$('appModel').value,visualLevel:$('appLevel').value,effects:$('appEffects').value,features:[...document.querySelectorAll('#appFeatures input:checked')].map(x=>x.value),purpose:$('appPurpose').value.trim()});
+ function preview(){const d=get();$('previewAppName').textContent=d.name.toUpperCase();$('previewAppName').style.color=d.color;$('previewAppInfo').textContent=[d.platform,d.model,d.visualLevel,'Efeitos '+d.effects].join(' · ');$('previewAppPurpose').textContent=d.purpose||'Sua ideia aparecerá aqui.';}
+ ids.forEach(id=>$(id).addEventListener('input',preview));$('appFeatures').addEventListener('change',preview);
+ $('resetApp').onclick=()=>{ids.forEach(id=>{const e=$(id);if(e.tagName==='SELECT')e.selectedIndex=0;else e.value='';});document.querySelectorAll('#appFeatures input').forEach(x=>x.checked=false);preview();$('appStatus').textContent='Escolhas limpas.';};
+ $('exportApp').onclick=()=>{
+  if(!sessionStorage.getItem('siteez_token')){$('appStatus').textContent='Crie sua conta ou entre nela na seção SUA CONTA antes de gerar.';document.querySelector('#modeRegister').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const d=get(),theme=d.color;
+  const html='<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="'+safe(theme)+'"><title>'+safe(d.name)+'</title><style>*{box-sizing:border-box}body{margin:0;background:#101014;color:#f7f7f8;font:16px system-ui;min-height:100vh;display:grid;place-items:center;padding:24px}.card{width:min(620px,100%);padding:30px;border:1px solid #38383f;border-radius:22px;background:#19191f;box-shadow:0 20px 70px #0008}h1{color:'+safe(theme)+';font-size:clamp(32px,7vw,52px);margin:0 0 12px}p{line-height:1.7;color:#c5c5ce}.tag{display:inline-block;border:1px solid '+safe(theme)+';padding:7px 10px;border-radius:30px;font-size:12px}li{margin:8px 0}</style><main class="card"><span class="tag">'+safe(d.platform)+' · '+safe(d.model)+'</span><h1>'+safe(d.name)+'</h1><p>'+safe(d.purpose||'Seu aplicativo começa aqui. Personalize esta base para desenvolver sua ideia.')+'</p><h3>Recursos planejados</h3><ul>'+d.features.map(x=>'<li>'+safe(x)+'</li>').join('')+'</ul><p>Dispositivo: '+safe(d.device||'Não definido')+' · Versão: '+safe(d.version||'Não definida')+'</p><p>Protótipo gerado com SEU SITE.EZ 2.0</p></main></html>';
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(d.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'meu-app')+'-prototipo.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  const config=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),u=URL.createObjectURL(config),b=document.createElement('a');b.href=u;b.download='configuracao-app.json';document.body.appendChild(b);b.click();b.remove();URL.revokeObjectURL(u);
+  $('appStatus').textContent='Protótipo HTML e configuração JSON gerados! Isso ainda não é um APK instalável.';
+ };
+ preview();
+})();
+</script></body></html>';const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-site.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('status').textContent='Seu arquivo meu-site.html foi gerado! Abra-o no navegador para ver seu site.';};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}show();update();
 </script></body></html>
