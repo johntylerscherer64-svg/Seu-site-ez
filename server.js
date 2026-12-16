@@ -17,6 +17,7 @@ if (production && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-only-change-this-secret-before-deploying';
 const db = new Database(process.env.DB_PATH || path.join(__dirname, 'siteez.sqlite'));
 db.pragma('journal_mode = WAL');
+db.pragma('foreign_keys = ON');
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
  id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE,
@@ -32,7 +33,8 @@ CREATE TABLE IF NOT EXISTS projects (
 `);
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: '200kb' }));
-app.use(express.static(__dirname, { extensions: ['html'] }));
+// Não exponha a pasta raiz: ela contém server.js e o banco SQLite.
+// A página inicial é servida explicitamente pela rota abaixo.
 const authLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false });
 const aiLimit = rateLimit({ windowMs: 60 * 1000, limit: 8, standardHeaders: true, legacyHeaders: false });
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -64,6 +66,7 @@ async function sendVerification(email, code) {
  });
 }
 app.get('/api/health', (_req, res) => res.json({ ok: true, app: 'SEU SITE.EZ 2.0' }));
+app.get('/', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
 app.post('/api/auth/register', authLimit, async (req, res) => {
  const email = clean(req.body.email, 254).toLowerCase();
