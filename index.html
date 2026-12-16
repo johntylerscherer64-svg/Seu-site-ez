@@ -16,7 +16,25 @@
 <div id="step3" class="hidden"><label class="field" for="headline">Título principal</label><input id="headline" maxlength="70" placeholder="Sua próxima ideia começa aqui"><label class="field" for="contact">Contato (opcional)</label><input id="contact" maxlength="100" placeholder="E-mail ou WhatsApp"><p class="notice">Você poderá editar essas informações depois.</p></div>
 <div class="actions"><button class="btn secondary hidden" id="back">← Voltar</button><button class="btn primary" id="next">Continuar →</button></div><p class="notice" id="status" aria-live="polite"></p></div>
 <aside class="panel preview"><div class="previewtop"><strong>Prévia do seu projeto</strong><span class="live">● AO VIVO</span></div><div class="mock"><div class="mockbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span style="margin-left:7px">seu-projeto.ez</span></div><div class="mockbody"><div style="font-size:34px">✦</div><div id="pvName" style="font-size:11px;font-weight:800;letter-spacing:1px;color:#ef3340">SEU PROJETO</div><h3 id="pvTitle">Sua ideia começa aqui.</h3><p id="pvDesc">Um espaço criado para apresentar o que você faz ao mundo.</p><span class="mockcta">SAIBA MAIS</span></div></div><p class="notice">A prévia muda conforme você preenche o projeto.</p></aside>
-</section><footer class="foot">SEU SITE.EZ 2.0 · Feito para transformar ideias em projetos.</footer>
+</section>
+<section class="panel" style="margin-top:18px">
+ <div class="step">SUA CONTA</div><h2>Entre ou crie sua conta</h2>
+ <p class="hint">A conta permite guardar seus projetos. O código de confirmação é enviado por e-mail quando o servidor estiver configurado.</p>
+ <div class="choices" style="margin-bottom:10px"><button class="choice active" id="modeRegister" type="button">Criar conta</button><button class="choice" id="modeLogin" type="button">Entrar</button></div>
+ <label class="field" for="accountEmail">E-mail</label><input id="accountEmail" type="email" autocomplete="email" placeholder="voce@email.com">
+ <label class="field" for="accountPassword">Senha (mínimo 8 caracteres)</label><input id="accountPassword" type="password" autocomplete="new-password" placeholder="Sua senha">
+ <div class="actions"><button class="btn primary" id="accountAction" type="button">Criar conta</button><button class="btn secondary" id="resendCode" type="button">Reenviar código</button></div>
+ <label class="field" for="verifyCode">Código de 6 dígitos</label><input id="verifyCode" inputmode="numeric" maxlength="6" placeholder="000000">
+ <button class="btn secondary" id="verifyAction" type="button" style="margin-top:10px">Confirmar e-mail</button>
+ <p class="notice" id="accountStatus" aria-live="polite">Você ainda não entrou.</p>
+ <div class="divider" style="height:1px;background:#29292f;margin:22px 0"></div>
+ <div class="step">IA.Hc</div><h2>Seu assistente de criação</h2><p class="hint">Peça ideias, textos e orientações para seu projeto.</p>
+ <textarea id="aiPrompt" placeholder="Ex.: Crie uma ideia de página inicial para minha loja de roupas..."></textarea>
+ <button class="btn primary" id="askAI" type="button" style="margin-top:10px">Perguntar à IA.Hc</button>
+ <p class="notice" id="aiAnswer" aria-live="polite">A IA precisa estar configurada no servidor e você precisa entrar na conta.</p>
+ <button class="btn secondary" id="saveProject" type="button" style="margin-top:12px">Salvar este projeto na conta</button>
+</section>
+<footer class="foot">SEU SITE.EZ 2.0 · Feito para transformar ideias em projetos.</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);let step=1,type='Loja online';document.querySelectorAll('#types .choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#types .choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');type=b.dataset.value;}));
@@ -24,6 +42,49 @@ function update(){const name=$('projectName').value.trim()||'SEU PROJETO',desc=$
 ['projectName','description','headline'].forEach(id=>$(id).addEventListener('input',update));
 function show(){[1,2,3].forEach(n=>$('step'+n).classList.toggle('hidden',n!==step));$('stepLabel').textContent='PASSO '+step+' DE 3';$('question').textContent=['O que você quer criar?','Vamos dar um nome para ele.','Últimos detalhes!'][step-1];$('subquestion').textContent=['Escolha o tipo de projeto para começar.','Conte o básico para personalizar sua página.','Defina como as pessoas vão conhecer seu projeto.'][step-1];$('back').classList.toggle('hidden',step===1);$('next').textContent=step===3?'✨ Gerar meu site':'Continuar →';}
 $('back').onclick=()=>{if(step>1){step--;show();}};
-$('next').onclick=()=>{if(step<3){step++;show();update();return;}const name=$('projectName').value.trim()||'Meu projeto',desc=$('description').value.trim()||'Conheça nosso projeto.',title=$('headline').value.trim()||name,contact=$('contact').value.trim();const html='<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title><style>body{margin:0;font:16px Arial,sans-serif;color:#202027;background:#f7f7f8}header{padding:22px 8%;font-weight:bold;color:#e83240}main{min-height:70vh;display:grid;place-content:center;text-align:center;padding:30px}h1{font-size:clamp(36px,7vw,64px)}p{color:#666;max-width:600px;line-height:1.7}a{display:inline-block;background:#ed3340;color:white;padding:13px 22px;border-radius:8px;text-decoration:none;margin-top:15px}footer{text-align:center;padding:25px;color:#777}</style></head><body><header>'+esc(name)+'</header><main><div><small>'+esc(type.toUpperCase())+'</small><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p>'+(contact?'<a href="mailto:'+esc(contact)+'">Entre em contato</a>':'')+'</div></main><footer>Feito com SEU SITE.EZ</footer></body></html>';const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-site.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('status').textContent='Seu arquivo meu-site.html foi gerado! Abra-o no navegador para ver seu site.';};
+$('next').onclick=()=>{if(step<3){step++;show();update();return;}const name=$('projectName').value.trim()||'Meu projeto',desc=$('description').value.trim()||'Conheça nosso projeto.',title=$('headline').value.trim()||name,contact=$('contact').value.trim();const html='<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(name)+'</title><style>body{margin:0;font:16px Arial,sans-serif;color:#202027;background:#f7f7f8}header{padding:22px 8%;font-weight:bold;color:#e83240}main{min-height:70vh;display:grid;place-content:center;text-align:center;padding:30px}h1{font-size:clamp(36px,7vw,64px)}p{color:#666;max-width:600px;line-height:1.7}a{display:inline-block;background:#ed3340;color:white;padding:13px 22px;border-radius:8px;text-decoration:none;margin-top:15px}footer{text-align:center;padding:25px;color:#777}</style></head><body><header>'+esc(name)+'</header><main><div><small>'+esc(type.toUpperCase())+'</small><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p>'+(contact?'<a href="mailto:'+esc(contact)+'">Entre em contato</a>':'')+'</div></main><footer>Feito com SEU SITE.EZ</footer>
+<script>
+(()=>{
+ let mode='register', token=sessionStorage.getItem('siteez_token')||'';
+ const el=id=>document.getElementById(id);
+ const api=async(path,body,method='POST')=>{
+  const response=await fetch(path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  const data=await response.json().catch(()=>({error:'Resposta inválida do servidor.'}));
+  if(!response.ok)throw new Error(data.error||'Não foi possível concluir.');
+  return data;
+ };
+ const status=t=>el('accountStatus').textContent=t;
+ el('modeRegister').onclick=()=>{mode='register';el('modeRegister').classList.add('active');el('modeLogin').classList.remove('active');el('accountAction').textContent='Criar conta';el('accountPassword').autocomplete='new-password';};
+ el('modeLogin').onclick=()=>{mode='login';el('modeLogin').classList.add('active');el('modeRegister').classList.remove('active');el('accountAction').textContent='Entrar';el('accountPassword').autocomplete='current-password';};
+ el('accountAction').onclick=async()=>{
+  const email=el('accountEmail').value.trim(),password=el('accountPassword').value;
+  status('Conectando...');
+  try{
+   if(mode==='register'){const r=await api('/api/auth/register',{email,password});status(r.message);}
+   else{const r=await api('/api/auth/login',{email,password});token=r.token;sessionStorage.setItem('siteez_token',token);status('Você entrou como '+r.user.email+'.');}
+  }catch(e){status(e.message);}
+ };
+ el('verifyAction').onclick=async()=>{
+  status('Verificando código...');
+  try{const r=await api('/api/auth/verify',{email:el('accountEmail').value.trim(),code:el('verifyCode').value.trim()});token=r.token;sessionStorage.setItem('siteez_token',token);status('E-mail confirmado! Você entrou como '+r.user.email+'.');}
+  catch(e){status(e.message);}
+ };
+ el('resendCode').onclick=async()=>{
+  try{const r=await api('/api/auth/resend-code',{email:el('accountEmail').value.trim()});status(r.message);}
+  catch(e){status(e.message);}
+ };
+ el('askAI').onclick=async()=>{
+  const out=el('aiAnswer');out.textContent='IA.Hc está pensando...';
+  try{const r=await api('/api/ai',{prompt:el('aiPrompt').value});out.textContent=r.answer;}
+  catch(e){out.textContent=e.message;}
+ };
+ el('saveProject').onclick=async()=>{
+  try{const r=await api('/api/projects',{name:el('projectName').value.trim()||'Meu projeto',kind:document.querySelector('#types .choice.active')?.dataset.value||'Outro projeto',description:el('description').value.trim(),data:{title:el('headline').value.trim(),contact:el('contact').value.trim()}});status('Projeto salvo! Número '+r.id+'.');}
+  catch(e){status(e.message);}
+ };
+})();
+</script>
+
+</body></html>';const blob=new Blob([html],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='meu-site.html';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('status').textContent='Seu arquivo meu-site.html foi gerado! Abra-o no navegador para ver seu site.';};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}show();update();
 </script></body></html>
